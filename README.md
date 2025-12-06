@@ -3,6 +3,138 @@
 Коллекция специализированных AI-агентов для полного цикла разработки продукта.
 Агенты работают в связке, передавая информацию друг другу через `handoff.md`.
 
+**Поддерживаемые платформы:** Claude Code, Qwen Code, opencode
+
+## Установка
+
+### Требования
+
+- Git
+- Один из AI-инструментов: Claude Code, Qwen Code или opencode
+
+### Шаг 1. Клонировать репозиторий
+
+```bash
+git clone https://github.com/goosen-x/agents.git
+cd agents
+```
+
+### Шаг 2. Установить агентов
+
+#### Claude Code
+
+```bash
+# Создать директорию (если не существует)
+mkdir -p ~/.claude/agents
+
+# Скопировать агентов
+cp -r claude/* ~/.claude/agents/
+
+# Проверить установку
+ls ~/.claude/agents/
+```
+
+#### Qwen Code
+
+```bash
+# Создать директорию (если не существует)
+mkdir -p ~/.qwen/agents
+
+# Скопировать агентов
+cp -r qwen/* ~/.qwen/agents/
+
+# Проверить установку
+ls ~/.qwen/agents/
+```
+
+#### opencode
+
+```bash
+# Создать директорию (если не существует)
+mkdir -p ~/.config/opencode/agent
+
+# Скопировать агентов
+cp -r opencode/* ~/.config/opencode/agent/
+
+# Проверить установку
+ls ~/.config/opencode/agent/
+```
+
+### Шаг 3. Подготовить проект
+
+Скопируй `handoff.md` в корень своего проекта:
+
+```bash
+# Для Claude Code
+cp ~/.claude/agents/handoff.md ./handoff.md
+
+# Для Qwen Code
+cp ~/.qwen/agents/handoff.md ./handoff.md
+
+# Для opencode
+cp ~/.config/opencode/agent/handoff.md ./handoff.md
+```
+
+### Обновление агентов
+
+```bash
+cd agents
+git pull
+
+# Повторить копирование для своей платформы (см. Шаг 2)
+```
+
+### Troubleshooting
+
+| Проблема | Решение |
+|----------|---------|
+| `mkdir: cannot create directory` | Проверь права доступа: `ls -la ~/` |
+| Агенты не появляются в списке | Перезапусти AI-инструмент |
+| `git clone` не работает | Проверь подключение к интернету и установку Git |
+| Ошибка при копировании | Убедись, что находишься в директории `agents/` |
+
+---
+
+## Структура проекта
+
+```
+agents/
+├── README.md
+├── claude/                        # Агенты для Claude Code
+│   ├── handoff.md
+│   ├── product-strategist.md
+│   ├── brand-architect.md
+│   ├── ux-ui-designer.md
+│   ├── frontend-developer.md
+│   ├── backend-developer.md
+│   ├── devops-engineer.md
+│   ├── qa-engineer.md
+│   ├── content-writer.md
+│   └── seo-optimizer.md
+├── qwen/                          # Агенты для Qwen Code
+│   ├── handoff.md
+│   ├── product-strategist.md
+│   ├── brand-architect.md
+│   ├── ux-ui-designer.md
+│   ├── frontend-developer.md
+│   ├── backend-developer.md
+│   ├── devops-engineer.md
+│   ├── qa-engineer.md
+│   ├── content-writer.md
+│   └── seo-optimizer.md
+└── opencode/                      # Агенты для opencode
+    ├── handoff.md
+    ├── product-strategist.md
+    ├── brand-architect.md
+    ├── ux-ui-designer.md
+    ├── frontend-developer.md
+    ├── backend-developer.md
+    ├── devops-engineer.md
+    ├── qa-engineer.md
+    ├── content-writer.md
+    └── seo-optimizer.md
+```
+
 ## Поток информации
 
 ```
@@ -23,23 +155,6 @@ devops-engineer     →  CI/CD, деплой, мониторинг
 content-writer      →  Тексты UI, маркетинг
         ↓
 seo-optimizer       →  SEO оптимизация
-```
-
-## Структура проекта
-
-```
-agents/
-├── README.md
-├── handoff.md                 # Передача данных между агентами
-├── product-strategist.md      # Требования и приоритизация
-├── brand-architect.md         # Бренд и визуальная система
-├── ux-ui-designer.md          # UX/UI и wireframes
-├── frontend-developer.md      # Frontend разработка
-├── backend-developer.md       # Backend разработка
-├── devops-engineer.md         # CI/CD и инфраструктура
-├── qa-engineer.md             # Тестирование и QA
-├── content-writer.md          # Контент и копирайтинг
-└── seo-optimizer.md           # SEO оптимизация
 ```
 
 ## Быстрый старт
@@ -160,61 +275,6 @@ agents/
 | **content-writer** | Бренд-гайд, wireframes | Тексты UI, маркетинг |
 | **seo-optimizer** | Контент, требования | Мета-теги, семантика, Schema.org |
 
-## Запуск Pipeline
-
-### Полный цикл разработки
-
-```
-Создай приложение [описание].
-
-Запусти агентов последовательно:
-1. product-strategist — PRD и user stories
-2. brand-architect — бренд-гайд и токены
-3. ux-ui-designer — wireframes и компоненты
-4. frontend-developer — React/Next.js
-5. backend-developer — API и база данных
-6. qa-engineer — тесты
-7. devops-engineer — CI/CD
-8. content-writer — тексты UI
-9. seo-optimizer — SEO
-
-Каждый агент должен:
-- Прочитать handoff.md
-- Взять данные от предыдущих агентов
-- Записать свои результаты в handoff.md
-- Создать файлы в проекте
-```
-
-### Пример промпта
-
-```
-Создай SaaS-приложение для трекинга привычек.
-
-Запусти агентов:
-1. product-strategist — PRD для habit tracker
-2. brand-architect — минималистичный бренд, зелёные тона
-3. ux-ui-designer — мобильный интерфейс
-4. frontend-developer — Next.js + shadcn/ui
-5. backend-developer — Prisma + PostgreSQL
-
-Используй handoff.md для передачи данных.
-```
-
-### Пошаговый запуск
-
-```
-# Шаг 1
-@product-strategist создай PRD для приложения медитации
-
-# Шаг 2 (после завершения)
-@brand-architect разработай бренд на основе PRD
-
-# Шаг 3
-@ux-ui-designer спроектируй интерфейс
-
-# И так далее...
-```
-
 ## Handoff
 
 Файл `handoff.md` — центральный документ для передачи данных между агентами.
@@ -226,48 +286,51 @@ agents/
 4. Заполняет секцию между маркерами `<!-- agent-name:start/end -->`
 5. Меняет статус на `done`
 
-## Установка
+## Форматы агентов
 
-```bash
-# Клонировать репозиторий
-git clone https://github.com/your-repo/agents.git
-
-# Скопировать в директорию Claude Code
-cp -r agents/*.md ~/.claude/agents/
-```
-
-## Использование
-
-Агенты активируются при описании задачи или вызываются явно:
-
-```
-"Создай PRD для приложения медитации" → product-strategist
-"Разработай бренд-гайд" → brand-architect
-"Спроектируй интерфейс" → ux-ui-designer
-"Создай компонент кнопки" → frontend-developer
-"Напиши API для авторизации" → backend-developer
-"Покрой тестами" → qa-engineer
-"Настрой CI/CD" → devops-engineer
-"Напиши тексты для UI" → content-writer
-"Оптимизируй для SEO" → seo-optimizer
-```
-
-## Формат агента
+### Claude Code
 
 ```yaml
 ---
 name: agent-name
-description: Краткое описание и когда использовать.
-color: цвет
+description: Краткое описание
 tools: Write, Read, MultiEdit, Bash, Grep, Glob, WebSearch, WebFetch
 ---
 
-Системный промпт с:
-- Правилами работы
-- Основными задачами
-- Форматом ответов
-- Шаблонами и примерами
-- Связями с другими агентами
+Системный промпт...
+```
+
+### Qwen Code
+
+```yaml
+---
+name: agent-name
+description: Краткое описание
+tools:
+  - read_file
+  - write_file
+  - read_many_files
+  - run_shell_command
+  - web_search
+---
+
+Системный промпт...
+```
+
+### opencode
+
+```yaml
+---
+description: Краткое описание
+mode: subagent
+temperature: 0.2
+tools:
+  write: true
+  edit: true
+  bash: false
+---
+
+Системный промпт...
 ```
 
 ## Принципы
